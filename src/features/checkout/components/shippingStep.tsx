@@ -48,7 +48,7 @@ export default function ShippingStep({ sessionId }: ShippingStepProps) {
       updateCheckoutShipping(sessionId, data),
 
     onSuccess: (_, formData) => {
-      const selectedShippingMethod = shippingMethods.find(
+      const selectedShippingMethod = shippingMethods?.find(
         (method) => method.id === formData.shipping_method_id,
       );
 
