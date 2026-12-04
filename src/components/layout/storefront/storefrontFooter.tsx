@@ -9,7 +9,7 @@ import Link from "next/link";
 
 export default function StorefrontFooter() {
   return (
-    <div className="flex flex-col gap-6 items-center px-5 pb-5">
+    <div className="flex flex-col gap-6 items-center px-5 pt-16 pb-5">
       <div className="border-b flex flex-col gap-4 items-center w-full pb-6">
         <div className="max-w-52 flex flex-col items-center gap-1">
           <h3 className="text-2xl">ANAHI</h3>
