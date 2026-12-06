@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         port: "8000",
         pathname: "/images/**",
       },
+      {
+	protocol: "https",
+	hostname: "anahilingerie.com",
+	pathname: "/images/**",
+      },
     ],
     ...(isDevelopment && {
       dangerouslyAllowLocalIP: true,
