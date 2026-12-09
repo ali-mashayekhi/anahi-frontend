@@ -12,9 +12,9 @@ const nextConfig: NextConfig = {
         pathname: "/images/**",
       },
       {
-	protocol: "https",
-	hostname: "anahilingerie.com",
-	pathname: "/images/**",
+        protocol: "https",
+        hostname: "anahilingerie.com",
+        pathname: "/images/**",
       },
     ],
     ...(isDevelopment && {
