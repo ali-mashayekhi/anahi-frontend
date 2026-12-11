@@ -54,3 +54,19 @@ export interface ProductVariant {
   price: number;
   stock: number;
 }
+
+export interface HomeProduct {
+  id: number;
+  slug: string;
+  name: string;
+  subtitle: string;
+  styles: HomeProductStyle[];
+}
+
+export interface HomeProductStyle {
+  id: number;
+  pack: StylePack;
+  colors: StyleColor[];
+  images: StyleImage[];
+  min_price: number | null;
+}

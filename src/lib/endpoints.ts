@@ -7,7 +7,10 @@ export const endpoints = {
     },
     me: "users/me/",
   },
-  products: { productDetail: "products/product-detail/" },
+  products: {
+    productDetail: "products/product-detail/",
+    homePage: "products/homepage/",
+  },
   checkout: {
     sessions: "checkout/sessions/",
     shippingMethods: "checkout/shipping-methods/",

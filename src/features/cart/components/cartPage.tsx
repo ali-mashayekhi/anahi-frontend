@@ -36,7 +36,6 @@ export default function CartPage() {
     },
 
     onError: (error) => {
-      console.log(error);
       if (error instanceof ApiError && error.status === 401)
         router.push("/login?next=/cart");
     },

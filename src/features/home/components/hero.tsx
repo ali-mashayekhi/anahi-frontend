@@ -20,7 +20,7 @@ export default function Hero() {
             لباس زیر زنانه با تمرکز بر راحتی فرم و جزئیات
           </p>
         </div>
-        <Link href={"#"}>
+        <Link href={"/products/calvin-klein"}>
           <Button className="w-40" size="sm">
             مشاهده محصول
             <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />

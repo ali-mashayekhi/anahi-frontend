@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
         hostname: "anahilingerie.com",
         pathname: "/images/**",
       },
+      {
+        protocol: "https",
+        hostname: "trustseal.enamad.ir",
+        pathname: "/logo.aspx",
+      },
     ],
     ...(isDevelopment && {
       dangerouslyAllowLocalIP: true,

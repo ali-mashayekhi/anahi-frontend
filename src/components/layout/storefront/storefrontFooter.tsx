@@ -1,3 +1,4 @@
+import Enamad from "@/components/ui/enamad";
 import {
   InstagramIcon,
   PinterestIcon,
@@ -38,6 +39,7 @@ export default function StorefrontFooter() {
         <Link href={"#"} className="text-sm">
           تماس با ما
         </Link>
+        <Enamad />
       </div>
 
       <p className="text-xs text-muted-foreground" dir="ltr">

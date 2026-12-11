@@ -1,28 +1,36 @@
+import { Button } from "@/components/ui/button";
+import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 
 export default function AboutUs() {
   return (
-    <section className="px-5">
-      <p className="text-xs font-medium text-muted-foreground mb-1">
-        درباره محصول
-      </p>
-      <h2 className="font-medium text-2xl max-w-72 mb-2">
-        برای هر چیزی که با توست جزئیات اهمیت دارد
-      </h2>
-      <p className="text-sm text-muted-foreground max-w-72 mb-4">
-        در طراحی این محصول، راحتی، فرم و جزئیات در کنار هم قرار گرفته‌اند تا
-        چیزی ساده، خوش‌ساخت و مناسب استفاده‌ی روزمره شکل بگیرد.
-      </p>
-      <div className="relative">
-        <div className="relative aspect-[1.25] w-4/5">
-          {/* TODO: Fill the alt accourdingly */}
-          {/* TODO: Set appropriate width for optimization */}
-          <Image
-            src={"/images/home/about-us-main.jpg"}
-            alt="placeholder"
-            fill
-            className="object-center object-cover"
-          />
+    <section className="relative isolate px-5 py-20">
+      <Image
+        src="/images/home/about-us.png"
+        alt=""
+        fill
+        className="object-cover object-center"
+        sizes="100vw"
+      />
+
+      {/* Optional overlay for text readability */}
+      <div className="absolute inset-0 z-0 bg-black/30" />
+
+      <div className="relative flex flex-col items-start justify-center gap-1 text-white max-w-56">
+        <h2 className="text-xs text-white/70">درباره آناهی</h2>
+        <div className="flex flex-col gap-4">
+          <p className="text-xl font-medium leading-relaxed">
+            برای چیزهایی که هر روز
+            <br />
+            با تو هستند با دقت بیشتری <br />
+            انتخاب کن.
+          </p>
+
+          <Button>
+            توضیحات بیشتر
+            <HugeiconsIcon icon={ArrowLeft01Icon} />
+          </Button>
         </div>
       </div>
     </section>
