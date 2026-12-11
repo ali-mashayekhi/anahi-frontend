@@ -5,6 +5,8 @@ import Link from "next/link";
 export default async function ProductSection() {
   const products = await getHomeProducts();
 
+  if (!products || products.length === 0) return;
+
   return (
     <section className="flex flex-col items-center gap-2">
       <div className="flex flex-col gap-2 items-center">
