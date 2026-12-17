@@ -1,13 +1,15 @@
 "use client";
 
-import { HomeProductStyle } from "@/features/products/types/product-detail";
+import { HomeProductConfiguration } from "@/features/products/types/product-detail";
 import HomeMultiColorSwatch from "./homeMultiColorSwatch";
 import HomeSingleColorSwatch from "./homeSingleColorSwatch";
 
 interface ProductColorsProps {
-  productStyles: HomeProductStyle[];
-  selectedStyle: HomeProductStyle;
-  setSelectedStyle: React.Dispatch<React.SetStateAction<HomeProductStyle>>;
+  productStyles: HomeProductConfiguration[];
+  selectedStyle: HomeProductConfiguration;
+  setSelectedStyle: React.Dispatch<
+    React.SetStateAction<HomeProductConfiguration>
+  >;
 }
 
 export default function ProductColors({

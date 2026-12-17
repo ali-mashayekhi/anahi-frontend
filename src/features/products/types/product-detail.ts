@@ -11,7 +11,7 @@ export interface ProductDetail {
   size_guide_image?: string;
 
   sizes: ProductSize[];
-  styles: ProductStyle[];
+  configurations: ProductConfiguration[];
   variants: ProductVariant[];
 }
 
@@ -22,25 +22,25 @@ export interface ProductSize {
   name: string;
 }
 
-export interface ProductStyle {
+export interface ProductConfiguration {
   id: number;
-  pack: StylePack;
-  colors: StyleColor[];
-  images: StyleImage[];
+  pack: ConfigurationPack;
+  colors: ConfigurationColor[];
+  images: ConfigurationImage[];
 }
 
-export interface StylePack {
+export interface ConfigurationPack {
   id: number;
   name: string;
 }
 
-export interface StyleColor {
+export interface ConfigurationColor {
   id: number;
   name: string;
   hex_code: string;
 }
 
-export interface StyleImage {
+export interface ConfigurationImage {
   id: number;
   image: string;
   alt: string;
@@ -49,7 +49,7 @@ export interface StyleImage {
 export interface ProductVariant {
   id: number;
   sku: string;
-  style: number;
+  configuration: number;
   size_ids: number[];
   price: number;
   stock: number;
@@ -60,13 +60,13 @@ export interface HomeProduct {
   slug: string;
   name: string;
   subtitle: string;
-  styles: HomeProductStyle[];
+  configurations: HomeProductConfiguration[];
 }
 
-export interface HomeProductStyle {
+export interface HomeProductConfiguration {
   id: number;
-  pack: StylePack;
-  colors: StyleColor[];
-  images: StyleImage[];
+  pack: ConfigurationPack;
+  colors: ConfigurationColor[];
+  images: ConfigurationImage[];
   min_price: number | null;
 }

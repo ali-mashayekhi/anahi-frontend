@@ -1,23 +1,23 @@
 import { Button } from "@/components/ui/button";
+import { CART_STORAGE_KEY } from "@/features/cart/lib/storage";
+import { CartItem } from "@/features/cart/types/cart";
 import { ShoppingCart02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
+  ConfigurationColor,
+  ConfigurationImage,
+  ConfigurationPack,
   ProductDetail,
   ProductSize,
   ProductVariant,
-  StyleColor,
-  StyleImage,
-  StylePack,
 } from "../types/product-detail";
-import { CartItem } from "@/features/cart/types/cart";
-import { CART_STORAGE_KEY } from "@/features/cart/lib/storage";
 
 interface AddToBasketButtonProps {
   selectedVariant: ProductVariant | null;
   selectedSize: ProductSize | null;
-  selectedColor: StyleColor[];
-  selectedPack: StylePack;
-  variantImage: StyleImage;
+  selectedColor: ConfigurationColor[];
+  selectedPack: ConfigurationPack;
+  variantImage: ConfigurationImage;
   product: ProductDetail;
 }
 

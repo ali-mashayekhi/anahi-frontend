@@ -1,7 +1,7 @@
-import { StylePack } from "../types/product-detail";
+import { ConfigurationPack } from "../types/product-detail";
 
 interface PackOptionProps {
-  pack: StylePack;
+  pack: ConfigurationPack;
   selected: boolean;
   onSelect: () => void;
   disabled?: boolean;

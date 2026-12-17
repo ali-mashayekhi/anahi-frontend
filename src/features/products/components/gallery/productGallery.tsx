@@ -5,11 +5,11 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { A11y, Keyboard, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { StyleImage } from "../../types/product-detail";
+import { ConfigurationImage } from "../../types/product-detail";
 import "./swiperPaginationStyles.css";
 
 interface ProductGalleryProps {
-  images: StyleImage[];
+  images: ConfigurationImage[];
 }
 
 export default function ProductGallery({ images }: ProductGalleryProps) {

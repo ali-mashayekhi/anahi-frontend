@@ -1,8 +1,8 @@
 import {
+  ConfigurationColor,
+  ConfigurationImage,
+  ConfigurationPack,
   ProductSize,
-  StyleColor,
-  StyleImage,
-  StylePack,
 } from "@/features/products/types/product-detail";
 
 export interface CartItem {
@@ -12,10 +12,10 @@ export interface CartItem {
   sku: string;
   productName: string;
   productSubtitle: string;
-  style: {
-    colors: StyleColor[];
-    image: StyleImage;
-    pack: StylePack;
+  configuration: {
+    colors: ConfigurationColor[];
+    image: ConfigurationImage;
+    pack: ConfigurationPack;
   };
   size: ProductSize;
   price: number;

@@ -17,7 +17,7 @@ export default async function ProductSection() {
           طراحی مینیمال، راحتی ماندگار، مناسب برای استفاده روزمره
         </p>
       </div>
-      <ProductStyle productStyles={products[0].styles} />
+      <ProductStyle productStyles={products[0].configurations} />
     </section>
   );
 }

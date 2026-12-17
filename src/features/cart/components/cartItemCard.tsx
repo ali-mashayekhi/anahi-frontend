@@ -70,8 +70,8 @@ export default function CartItemCard({ item, setCart }: CardItemCardProps) {
       <div className="flex gap-4 relative w-full">
         <div className="relative w-[40%] shrink-0 aspect-[0.8]">
           <Image
-            src={item.style.image.image}
-            alt={item.style.image.alt}
+            src={item.configuration.image.image}
+            alt={item.configuration.image.alt}
             fill
             className="object-cover object-center"
           />
@@ -89,7 +89,7 @@ export default function CartItemCard({ item, setCart }: CardItemCardProps) {
             <p className="font-medium text-xs">
               <span className="text-muted-foreground">رنگ</span>{" "}
               <span className="mr-1">
-                {item.style.colors
+                {item.configuration.colors
                   .map((color) => {
                     return color.name;
                   })
@@ -98,7 +98,7 @@ export default function CartItemCard({ item, setCart }: CardItemCardProps) {
             </p>
             <p className="font-medium text-xs">
               <span className="text-muted-foreground">بسته</span>{" "}
-              <span className="mr-1">{item.style.pack.name}</span>
+              <span className="mr-1">{item.configuration.pack.name}</span>
             </p>
           </div>
           <div>

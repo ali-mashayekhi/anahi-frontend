@@ -1,10 +1,10 @@
 import { Dispatch, SetStateAction } from "react";
 import {
+  ConfigurationColor,
+  ProductConfiguration,
   ProductDetail,
   ProductSize,
-  ProductStyle,
-  StyleColor,
-  StylePack,
+  ConfigurationPack,
 } from "../types/product-detail";
 import VariantColorSelector from "./variantColorSelector";
 import VariantPackSelector from "./variantPackSelector";
@@ -12,13 +12,13 @@ import VariantSizeSelector from "./variantSizeSelector";
 
 interface ProductVariantSelectorProps {
   product: ProductDetail;
-  selectedColor: StyleColor[];
-  setSelectedColor: Dispatch<SetStateAction<StyleColor[]>>;
+  selectedColor: ConfigurationColor[];
+  setSelectedColor: Dispatch<SetStateAction<ConfigurationColor[]>>;
   selectedSize: ProductSize | null;
   setSelectedSize: Dispatch<SetStateAction<ProductSize | null>>;
-  selectedPack: StylePack;
-  setSelectedPack: Dispatch<SetStateAction<StylePack>>;
-  setSelectedStyle: Dispatch<SetStateAction<ProductStyle>>;
+  selectedPack: ConfigurationPack;
+  setSelectedPack: Dispatch<SetStateAction<ConfigurationPack>>;
+  setSelectedStyle: Dispatch<SetStateAction<ProductConfiguration>>;
 }
 
 export default function ProductVariantSelector({
@@ -31,7 +31,7 @@ export default function ProductVariantSelector({
   setSelectedPack,
   setSelectedStyle,
 }: ProductVariantSelectorProps) {
-  const availableColorStyles = product.styles
+  const availableColorStyles = product.configurations
     .filter((style) => {
       // 1. Filter by selected pack
       if (selectedPack && style.pack.id !== selectedPack.id) {
@@ -40,7 +40,7 @@ export default function ProductVariantSelector({
 
       // 2. Find variants belonging to this style
       const styleVariants = product.variants.filter(
-        (variant) => variant.style === style.id,
+        (variant) => variant.configuration === style.id,
       );
 
       // 3. If a size is selected, the style must have
@@ -81,7 +81,7 @@ export default function ProductVariantSelector({
     .sort()
     .join("-");
 
-  const availablePacks = product.styles
+  const availablePacks = product.configurations
     .filter((style) => {
       // Exact color combination match
       const styleColorKey = style.colors
@@ -95,7 +95,7 @@ export default function ProductVariantSelector({
 
       // Find variants belonging to this style
       const styleVariants = product.variants.filter(
-        (variant) => variant.style === style.id,
+        (variant) => variant.configuration === style.id,
       );
 
       // Selected size
@@ -109,7 +109,7 @@ export default function ProductVariantSelector({
       // No selected size
       return styleVariants.some((variant) => variant.stock > 0);
     })
-    .reduce<StylePack[]>((packs, style) => {
+    .reduce<ConfigurationPack[]>((packs, style) => {
       if (!packs.some((pack) => pack.id === style.pack.id)) {
         packs.push(style.pack);
       }
@@ -130,7 +130,9 @@ export default function ProductVariantSelector({
       }
 
       // Variant's style must belong to selected pack
-      const style = product.styles.find((style) => style.id === variant.style);
+      const style = product.configurations.find(
+        (style) => style.id === variant.configuration,
+      );
 
       if (!style) {
         return false;
@@ -157,7 +159,7 @@ export default function ProductVariantSelector({
   return (
     <div className="mb-8 px-5">
       <VariantColorSelector
-        productStyles={product.styles}
+        productStyles={product.configurations}
         availableColorStyles={availableColorStyles}
         selectedColor={selectedColor}
         setSelectedColor={setSelectedColor}
@@ -171,7 +173,7 @@ export default function ProductVariantSelector({
         setSelectedSize={setSelectedSize}
       />
       <VariantPackSelector
-        productStyles={product.styles}
+        productStyles={product.configurations}
         availablePacks={availablePacks}
         selectedPack={selectedPack}
         setSelectedPack={setSelectedPack}

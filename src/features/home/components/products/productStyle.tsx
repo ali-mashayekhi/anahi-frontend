@@ -1,14 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import ProductColors from "./productColors";
-import { HomeProductStyle } from "@/features/products/types/product-detail";
-import { useState } from "react";
+import { HomeProductConfiguration } from "@/features/products/types/product-detail";
 import { formatMoney } from "@/lib/utils";
+import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+import ProductColors from "./productColors";
 
 interface ProductStyleProps {
-  productStyles: HomeProductStyle[];
+  productStyles: HomeProductConfiguration[];
 }
 
 export default function ProductStyle({ productStyles }: ProductStyleProps) {

@@ -1,17 +1,21 @@
 import { Dispatch, SetStateAction } from "react";
-import { ProductStyle, StyleColor, StylePack } from "../types/product-detail";
+import {
+  ConfigurationColor,
+  ConfigurationPack,
+  ProductConfiguration,
+} from "../types/product-detail";
 
 interface SingleColorSwatchProps {
-  color: StyleColor;
-  selectedColor: StyleColor[];
-  setSelectedColor: Dispatch<SetStateAction<StyleColor[]>>;
+  color: ConfigurationColor;
+  selectedColor: ConfigurationColor[];
+  setSelectedColor: Dispatch<SetStateAction<ConfigurationColor[]>>;
   available: boolean;
-  selectedPack: StylePack;
-  setSelectedStyle: Dispatch<SetStateAction<ProductStyle>>;
-  productStyles: ProductStyle[];
+  selectedPack: ConfigurationPack;
+  setSelectedStyle: Dispatch<SetStateAction<ProductConfiguration>>;
+  productStyles: ProductConfiguration[];
 }
 
-const getColorKey = (colors: StyleColor[]) =>
+const getColorKey = (colors: ConfigurationColor[]) =>
   colors
     .map((color) => color.id)
     .sort()

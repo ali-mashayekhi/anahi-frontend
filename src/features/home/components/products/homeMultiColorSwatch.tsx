@@ -1,10 +1,10 @@
-import { HomeProductStyle } from "@/features/products/types/product-detail";
+import { HomeProductConfiguration } from "@/features/products/types/product-detail";
 import { Dispatch, SetStateAction } from "react";
 
 interface HomeMultiColorSwatchProps {
-  productStyle: HomeProductStyle;
-  selectedStyle: HomeProductStyle;
-  setSelectedStyle: Dispatch<SetStateAction<HomeProductStyle>>;
+  productStyle: HomeProductConfiguration;
+  selectedStyle: HomeProductConfiguration;
+  setSelectedStyle: Dispatch<SetStateAction<HomeProductConfiguration>>;
 }
 
 export default function HomeMultiColorSwatch({
